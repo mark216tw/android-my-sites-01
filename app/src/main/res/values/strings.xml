@@ -42,6 +42,8 @@
     <string name="sort_created_asc">加入時間（舊→新）</string>
     <string name="add_favorite">加入最愛</string>
     <string name="remove_favorite">移除最愛</string>
+    <string name="open_links_in_browser">使用預設瀏覽器開啟連結</string>
+    <string name="open_links_in_browser_hint">在站台頁面點擊連結時改用系統瀏覽器</string>
     <string name="tags">標籤</string>
     <string name="select_tags">選擇標籤</string>
     <string name="manage_tags">管理標籤</string>

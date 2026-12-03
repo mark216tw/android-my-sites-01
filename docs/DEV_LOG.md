@@ -4,6 +4,41 @@
 
 ---
 
+## 2026-12-03 - v1.5.0（versionCode 8）
+
+### 目標
+- 站台編輯新增「使用預設瀏覽器開啟連結」，讓個別站台在頁面內點擊連結時改用系統瀏覽器。
+- 站台本身仍以 App 內 WebView 開啟，首頁點擊照常記錄最近使用與上次網址。
+
+### 變更
+- `data/Site.kt`：新增 `openLinksInExternalBrowser`（預設 `false`）。
+- `data/SiteStore.kt`：`add()` 新增同名參數並寫入新站台。
+- `data/SiteBackupCodec.kt`：匯入重建站台時保留此欄位。
+- `ui/home/HomeScreen.kt`：`SiteEditorDialog` 新增開關列與說明，新增／編輯站台都支援；`onSave` 增加旗標參數。
+- `ui/web/SiteWebScreen.kt`：將站台設定傳入 `createWebView`；`shouldOverrideUrlLoading` 在使用者點擊主頁面 `http`／`https` 連結且旗標開啟時交給系統預設瀏覽器，失敗才回退 WebView；`onCreateWindow` 的彈出視窗套用相同規則。
+- `res/values/strings.xml`：新增開關標題與說明字串。
+- `SiteBackupCodecTest`：新增外部瀏覽器欄位的 round-trip 與舊資料預設值測試。
+- `app/build.gradle.kts`：`versionCode` 7 → 8，`versionName` 1.4.0 → 1.5.0。
+- `README.md`、`CHANGELOG.md`、`docs/使用指南.md`、`docs/系統設計文件.md`、`docs/系統架構與技術文件.md`：同步功能說明、版本與測試數量。
+
+### 問題與解法
+- Kotlin 編譯錯誤 `Function invocation 'hasGesture()' expected` → `WebResourceRequest.hasGesture` 是方法，改為 `hasGesture()`。
+- 新測試首次失敗，原因是只帶站台、沒帶標籤匯出，解碼時未知 `tagId` 會被清洗 → 測試改為一併傳入標籤。
+- 僅攔截 `isForMainFrame && hasGesture()`，避免頁面自動轉址也被丟到外部瀏覽器。
+
+### 待辦／已知限制
+- 尚未在實機或模擬器驗證外部瀏覽器開啟、`target="_blank"` 與失敗回退行為。
+- 部分以 JavaScript 觸發且不帶手勢的導覽可能仍留在 WebView。
+
+### 建置與發行
+- 驗證：`:app:assembleDebug`、`:app:testDebugUnitTest`（31 項）、`:app:lintDebug`、`:app:assemblePrerelease` 均通過。
+- 產出：`app-prerelease.apk`，1,485,769 bytes。
+- 版本：`versionCode 8`、`versionName 1.5.0-prerelease`。
+- SHA-256：`B604A62818AD7C109D617EBD8C8EEE9F3BF7DD22DC0EC19F5FA24B9E942FC871`。
+- 已發佈 GitHub Release `v1.5.0-prerelease`。
+
+---
+
 ## 2026-11-03 - v1.4.0（versionCode 7）
 
 ### 目標

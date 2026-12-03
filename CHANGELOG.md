@@ -2,6 +2,27 @@
 
 本專案遵循簡化的版本紀錄格式。日期為西元年-月-日。
 
+## [1.5.0] - 2026-12-03（versionCode 8）
+
+### 新增
+
+- 站台編輯新增「使用預設瀏覽器開啟連結」選項
+  - 每個站台可各自設定
+  - 啟用後，在站台頁面點擊 `http`／`https` 連結會改用系統預設瀏覽器
+  - 只有使用者主動點擊的連結會外部開啟，頁面自動轉址仍留在 WebView
+  - `target="_blank"`／`window.open()` 也套用相同設定
+- 設定會隨 JSON 匯出／匯入一併保存
+
+### 建置
+
+- 版本名稱：`1.5.0-prerelease`
+- Version Code：`8`
+- 產出：`app-prerelease.apk`
+- APK 大小：1,485,769 bytes
+- SHA-256：`B604A62818AD7C109D617EBD8C8EEE9F3BF7DD22DC0EC19F5FA24B9E942FC871`
+- 驗證：`:app:assembleDebug`、`:app:testDebugUnitTest`（31 項）、`:app:lintDebug`、`:app:assemblePrerelease` 均通過
+- 已發佈 GitHub Release `v1.5.0-prerelease`
+
 ## [1.4.0] - 2026-11-03（versionCode 7）
 
 ### 新增
@@ -187,6 +208,7 @@
 - 部分網站可能因登入、憑證、X-Frame-Options 或 WebView 相容性而無法正常顯示
 - 允許 `http://` 站台，使用時請注意連線安全
 
+[1.5.0]: https://github.com/mark216tw/android-my-sites-01/releases/tag/v1.5.0-prerelease
 [1.4.0]: https://github.com/mark216tw/android-my-sites-01/releases/tag/v1.4.0-prerelease
 [1.3.0]: https://github.com/mark216tw/android-my-sites-01/releases/tag/v1.3.0-prerelease
 [1.2.0-prerelease]: https://github.com/mark216tw/android-my-sites-01/releases/tag/v1.2.0-prerelease

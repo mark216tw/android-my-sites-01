@@ -56,6 +56,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -453,8 +454,8 @@ fun HomeScreen(
             tags = tags,
             store = store,
             onDismiss = { showAddDialog = false },
-            onSave = { name, url, tagIds ->
-                store.add(name, url, tagIds)
+            onSave = { name, url, tagIds, openLinksInExternalBrowser ->
+                store.add(name, url, tagIds, openLinksInExternalBrowser)
                 showAddDialog = false
             },
         )
@@ -467,11 +468,18 @@ fun HomeScreen(
             tags = tags,
             store = store,
             onDismiss = { editingSite = null },
-            onSave = { name, url, tagIds ->
+            onSave = { name, url, tagIds, openLinksInExternalBrowser ->
                 if (url != site.url) {
                     settingsStore.clearLastWebUrl(site.id)
                 }
-                store.update(site.copy(name = name, url = url, tagIds = tagIds))
+                store.update(
+                    site.copy(
+                        name = name,
+                        url = url,
+                        tagIds = tagIds,
+                        openLinksInExternalBrowser = openLinksInExternalBrowser,
+                    ),
+                )
                 editingSite = null
             },
         )
@@ -766,11 +774,14 @@ private fun SiteEditorDialog(
     tags: List<Tag>,
     store: SiteStore,
     onDismiss: () -> Unit,
-    onSave: (name: String, url: String, tagIds: List<String>) -> Unit,
+    onSave: (name: String, url: String, tagIds: List<String>, openLinksInExternalBrowser: Boolean) -> Unit,
 ) {
     var name by rememberSaveable(initialSite?.id) { mutableStateOf(initialSite?.name.orEmpty()) }
     var url by rememberSaveable(initialSite?.id) { mutableStateOf(initialSite?.url.orEmpty()) }
     var tagIds by remember(initialSite?.id) { mutableStateOf(initialSite?.tagIds.orEmpty()) }
+    var openLinksInExternalBrowser by rememberSaveable(initialSite?.id) {
+        mutableStateOf(initialSite?.openLinksInExternalBrowser ?: false)
+    }
     var showTagPicker by remember { mutableStateOf(false) }
 
     val normalizedUrl = remember(url) { UrlNormalizer.normalize(url) }
@@ -817,7 +828,12 @@ private fun SiteEditorDialog(
                     keyboardActions = KeyboardActions(
                         onDone = {
                             if (canSave) {
-                                onSave(name.trim(), normalizedUrl!!, tagIds)
+                                onSave(
+                                    name.trim(),
+                                    normalizedUrl!!,
+                                    tagIds,
+                                    openLinksInExternalBrowser,
+                                )
                             }
                         },
                     ),
@@ -849,11 +865,40 @@ private fun SiteEditorDialog(
                         },
                     )
                 }
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = stringResource(R.string.open_links_in_browser),
+                            style = MaterialTheme.typography.bodyLarge,
+                        )
+                        Text(
+                            text = stringResource(R.string.open_links_in_browser_hint),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Switch(
+                        checked = openLinksInExternalBrowser,
+                        onCheckedChange = { openLinksInExternalBrowser = it },
+                    )
+                }
             }
         },
         confirmButton = {
             TextButton(
-                onClick = { onSave(name.trim(), normalizedUrl!!, tagIds) },
+                onClick = {
+                    onSave(
+                        name.trim(),
+                        normalizedUrl!!,
+                        tagIds,
+                        openLinksInExternalBrowser,
+                    )
+                },
                 enabled = canSave,
             ) {
                 Text(stringResource(R.string.save))

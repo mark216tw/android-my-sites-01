@@ -5,6 +5,7 @@ import android.app.DownloadManager
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
+import android.net.Uri
 import android.net.http.SslError
 import android.os.Build
 import android.os.Environment
@@ -220,6 +221,7 @@ fun SiteWebScreen(
                             context = ctx,
                             url = initialUrl,
                             initialTextZoom = site.textZoom,
+                            openLinksInExternalBrowser = site.openLinksInExternalBrowser,
                             onProgress = { newProgress ->
                                 progress = newProgress
                                 if (newProgress == 0) {
@@ -293,11 +295,17 @@ private fun ErrorOverlay(
     }
 }
 
+private fun launchInBrowser(context: Context, uri: Uri): Boolean =
+    runCatching {
+        context.startActivity(Intent(Intent.ACTION_VIEW, uri))
+    }.isSuccess
+
 @SuppressLint("SetJavaScriptEnabled")
 private fun createWebView(
     context: Context,
     url: String,
     initialTextZoom: Int,
+    openLinksInExternalBrowser: Boolean,
     onProgress: (Int) -> Unit,
     onError: (String) -> Unit,
     onCreated: (WebView) -> Unit,
@@ -345,10 +353,14 @@ private fun createWebView(
             ): Boolean {
                 val target = request.url
                 val scheme = target.scheme?.lowercase()
-                if (scheme == "http" || scheme == "https") return false
+                if (scheme == "http" || scheme == "https") {
+                    val openExternally = openLinksInExternalBrowser &&
+                        request.isForMainFrame &&
+                        request.hasGesture()
+                    return openExternally && launchInBrowser(context, target)
+                }
 
-                val intent = Intent(Intent.ACTION_VIEW, target)
-                runCatching { context.startActivity(intent) }
+                runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, target)) }
                 return true
             }
 
@@ -390,7 +402,18 @@ private fun createWebView(
                         popupView: WebView,
                         request: WebResourceRequest,
                     ): Boolean {
-                        view.loadUrl(request.url.toString())
+                        val target = request.url
+                        val scheme = target.scheme?.lowercase()
+                        val isHttp = scheme == "http" || scheme == "https"
+                        if (openLinksInExternalBrowser &&
+                            isHttp &&
+                            launchInBrowser(context, target)
+                        ) {
+                            popupView.destroy()
+                            return true
+                        }
+
+                        view.loadUrl(target.toString())
                         popupView.destroy()
                         return true
                     }
