@@ -30,7 +30,6 @@ data class Site(
     val favorite: Boolean = false,
     val lastUsedAt: Long = 0L,
     val tagIds: List<String> = emptyList(),
-    val openLinksInExternalBrowser: Boolean = false,
 ) {
     companion object {
         fun create(name: String, url: String): Site = Site(

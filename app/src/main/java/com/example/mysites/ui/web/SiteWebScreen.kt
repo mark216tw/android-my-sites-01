@@ -40,6 +40,7 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.OpenInBrowser
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.TextDecrease
 import androidx.compose.material.icons.filled.TextIncrease
@@ -87,6 +88,7 @@ fun SiteWebScreen(
     var webView by remember { mutableStateOf<WebView?>(null) }
     var progress by remember { mutableIntStateOf(0) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
+    var openLinksInExternalBrowser by remember { mutableStateOf(false) }
     val currentOnSaveLastUrl by rememberUpdatedState(onSaveLastUrl)
     val lifecycleOwner = LocalLifecycleOwner.current
 
@@ -171,6 +173,19 @@ fun SiteWebScreen(
                     overflow = TextOverflow.Ellipsis,
                 )
                 IconButton(
+                    onClick = { openLinksInExternalBrowser = !openLinksInExternalBrowser },
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.OpenInBrowser,
+                        contentDescription = stringResource(R.string.open_links_in_browser),
+                        tint = if (openLinksInExternalBrowser) {
+                            MaterialTheme.colorScheme.primary
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        },
+                    )
+                }
+                IconButton(
                     onClick = { onTextZoomChange(site.textZoom - WEB_TEXT_ZOOM_STEP) },
                     enabled = site.textZoom > MIN_WEB_TEXT_ZOOM,
                 ) {
@@ -221,7 +236,7 @@ fun SiteWebScreen(
                             context = ctx,
                             url = initialUrl,
                             initialTextZoom = site.textZoom,
-                            openLinksInExternalBrowser = site.openLinksInExternalBrowser,
+                            isOpenLinksInExternalBrowser = { openLinksInExternalBrowser },
                             onProgress = { newProgress ->
                                 progress = newProgress
                                 if (newProgress == 0) {
@@ -305,7 +320,7 @@ private fun createWebView(
     context: Context,
     url: String,
     initialTextZoom: Int,
-    openLinksInExternalBrowser: Boolean,
+    isOpenLinksInExternalBrowser: () -> Boolean,
     onProgress: (Int) -> Unit,
     onError: (String) -> Unit,
     onCreated: (WebView) -> Unit,
@@ -354,7 +369,7 @@ private fun createWebView(
                 val target = request.url
                 val scheme = target.scheme?.lowercase()
                 if (scheme == "http" || scheme == "https") {
-                    val openExternally = openLinksInExternalBrowser &&
+                    val openExternally = isOpenLinksInExternalBrowser() &&
                         request.isForMainFrame &&
                         request.hasGesture()
                     return openExternally && launchInBrowser(context, target)
@@ -405,7 +420,7 @@ private fun createWebView(
                         val target = request.url
                         val scheme = target.scheme?.lowercase()
                         val isHttp = scheme == "http" || scheme == "https"
-                        if (openLinksInExternalBrowser &&
+                        if (isOpenLinksInExternalBrowser() &&
                             isHttp &&
                             launchInBrowser(context, target)
                         ) {

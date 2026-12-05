@@ -87,7 +87,6 @@ object SiteBackupCodec {
                     .map { it.trim() }
                     .filter { it.isNotEmpty() && it in validTagIds }
                     .distinct(),
-                openLinksInExternalBrowser = site.openLinksInExternalBrowser,
             )
         }
     }

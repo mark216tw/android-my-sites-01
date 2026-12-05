@@ -4,6 +4,39 @@
 
 ---
 
+## 2026-12-05 - v1.6.0（versionCode 9）
+
+### 目標
+- 移除編輯站台頁面的「使用預設瀏覽器開啟連結」選項。
+- 改在瀏覽頁工具列提供切換圖示，每次進入瀏覽頁預設未啟用，不保存狀態。
+
+### 變更
+- `ui/home/HomeScreen.kt`：`SiteEditorDialog` 移除開關與相關狀態，新增／編輯站台的 `onSave` 不再帶入外部瀏覽器旗標。
+- `ui/web/SiteWebScreen.kt`：新增畫面內 `openLinksInExternalBrowser` 狀態（預設 `false`），工具列加入切換圖示；`createWebView` 改以 provider 讀取即時狀態，WebView 建立後切換仍會生效。
+- `data/Site.kt`：移除 `openLinksInExternalBrowser` 欄位。
+- `data/SiteStore.kt`：`add()` 移除同名參數。
+- `data/SiteBackupCodec.kt`：移除欄位映射；舊備份多出的欄位由 `ignoreUnknownKeys` 忽略。
+- `SiteBackupCodecTest`：移除已失效的外部瀏覽器欄位測試。
+- `res/values/strings.xml`：移除未使用的說明字串，保留切換圖示的無障礙說明。
+- `app/build.gradle.kts`：`versionCode` 8 → 9，`versionName` 1.5.0 → 1.6.0。
+- `README.md`、`CHANGELOG.md`、`docs/README.md`、`docs/使用指南.md`、`docs/建置與發行指南.md`、`docs/系統設計文件.md`、`docs/系統架構與技術文件.md`：同步功能位置、預設關閉行為、版本資訊與發行連結。
+- `docs/發行說明-v1.6.0-prerelease.md`：新增本次 Pre-release 發行說明。
+
+### 問題與解法
+- Gradle 首次編譯時 Kotlin daemon 連線中斷（`DaemonCrashedException`），Gradle 自動改用不啟用 daemon 的 fallback 編譯後成功，無需修改程式碼。
+
+### 待辦／已知限制
+- 尚未在實機或模擬器驗證切換圖示、外部瀏覽器開啟與 `target="_blank"` 行為。
+
+### 建置與驗證
+- 驗證：`:app:assembleDebug`、`:app:testDebugUnitTest`（30 項）、`:app:lintDebug`、`:app:assemblePrerelease` 均通過。
+- 產出：`app-prerelease.apk`，1,485,317 bytes。
+- 版本：`versionCode 9`、`versionName 1.6.0-prerelease`。
+- SHA-256：`1E4FC6DD33E728AF12B96EC0A0C2DFE551D18BED26104BC5CE69CCD02AD53E53`。
+- 已發佈 GitHub Release `v1.6.0-prerelease`，發行說明見 `docs/發行說明-v1.6.0-prerelease.md`。
+
+---
+
 ## 2026-12-03 - v1.5.0（versionCode 8）
 
 ### 目標

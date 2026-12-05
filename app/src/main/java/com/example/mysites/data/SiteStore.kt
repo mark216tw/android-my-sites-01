@@ -47,15 +47,11 @@ class SiteStore(context: Context) {
         name: String,
         url: String,
         tagIds: List<String> = emptyList(),
-        openLinksInExternalBrowser: Boolean = false,
     ): Site {
         val site = Site.create(name, url)
         synchronized(lock) {
             val validTagIds = normalizedTagIds(tagIds)
-            val newSite = site.copy(
-                tagIds = validTagIds,
-                openLinksInExternalBrowser = openLinksInExternalBrowser,
-            )
+            val newSite = site.copy(tagIds = validTagIds)
             updateSitesLocked { it + newSite }
             return newSite
         }

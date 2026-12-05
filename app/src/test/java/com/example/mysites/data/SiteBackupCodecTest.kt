@@ -142,21 +142,6 @@ class SiteBackupCodecTest {
     }
 
     @Test
-    fun openLinksInExternalBrowserRoundTripsAndDefaultsOff() {
-        val enabled = listOf(sites[0].copy(openLinksInExternalBrowser = true))
-        assertEquals(
-            enabled,
-            SiteBackupCodec.decode(SiteBackupCodec.encode(enabled, tags)).sites,
-        )
-
-        val legacy = """[{"id":"x","name":"Legacy","url":"https://example.com"}]"""
-        assertEquals(
-            false,
-            SiteBackupCodec.decode(legacy).sites[0].openLinksInExternalBrowser,
-        )
-    }
-
-    @Test
     fun textZoomRoundTripsAndIsClamped() {
         val withZoom = listOf(
             Site(

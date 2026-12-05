@@ -4,7 +4,7 @@
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.2.20-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org/)
 [![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white)](https://developer.android.com/jetpack/compose)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Release](https://img.shields.io/badge/release-v1.5.0--prerelease-orange)](https://github.com/mark216tw/android-my-sites-01/releases/tag/v1.5.0-prerelease)
+[![Release](https://img.shields.io/badge/release-v1.6.0--prerelease-orange)](https://github.com/mark216tw/android-my-sites-01/releases/tag/v1.6.0-prerelease)
 
 「我的站台」是一款以 Kotlin 與 Jetpack Compose 開發的 Android App，讓使用者把自己常用的網站收進清單，並直接在 App 內以 WebView 瀏覽。站台資料完全保存在裝置本機，可透過 JSON 匯出與匯入備份。
 
@@ -24,7 +24,7 @@
 - 首頁即時搜尋站台名稱與網址
 - 長按拖曳排序，順序會自動保存
 - App 內 WebView 瀏覽，支援載入進度、錯誤重試、外部連結與檔案下載
-- 可為個別站台設定「使用預設瀏覽器開啟連結」，點擊站台內連結時改用系統瀏覽器
+- 瀏覽頁工具列可切換「使用預設瀏覽器開啟連結」，點擊站台內連結時改用系統瀏覽器；每次進入預設關閉
 - 站台頁可放大／縮小字型（50%～200%），**每個站台各自保存**自己的倍率
 - 站台頁提供重新載入按鈕，可隨時重載目前網頁
 - 離開站台時記住目前網址，30 分鐘內重新開啟會接續瀏覽；切換到背景也會保存
@@ -42,10 +42,10 @@
 
 ## 下載 Pre-release
 
-- 版本：`1.5.0-prerelease`
-- 發行頁：<https://github.com/mark216tw/android-my-sites-01/releases/tag/v1.5.0-prerelease>
-- APK：<https://github.com/mark216tw/android-my-sites-01/releases/download/v1.5.0-prerelease/app-prerelease.apk>
-- SHA-256：`B604A62818AD7C109D617EBD8C8EEE9F3BF7DD22DC0EC19F5FA24B9E942FC871`
+- 版本：`1.6.0-prerelease`
+- 發行頁：<https://github.com/mark216tw/android-my-sites-01/releases/tag/v1.6.0-prerelease>
+- APK：<https://github.com/mark216tw/android-my-sites-01/releases/download/v1.6.0-prerelease/app-prerelease.apk>
+- SHA-256：`1E4FC6DD33E728AF12B96EC0A0C2DFE551D18BED26104BC5CE69CCD02AD53E53`
 
 安裝前請確認 Android 裝置允許安裝未知來源的 APK。此版本使用 Debug 金鑰簽署，僅供測試與驗證。
 
@@ -93,10 +93,10 @@ macOS / Linux：
 
 ## 操作概覽
 
-1. 首頁點擊右上角 **+** 新增站台，輸入名稱與網址，並可選擇多個標籤；也可開啟「使用預設瀏覽器開啟連結」。
+1. 首頁點擊右上角 **+** 新增站台，輸入名稱與網址，並可選擇多個標籤。
 2. 點擊站台卡片，在 App 內開啟網站。
 3. 站台頁左上角 **←** 回到清單；Android 返回鍵會先處理 WebView 上一頁。
-4. 站台頁右上角 **A−／A+** 可縮小或放大字型；A+ 右側的重新載入按鈕可重載目前網頁。
+4. 站台頁右上角可切換「使用預設瀏覽器開啟連結」（每次進入預設關閉）；**A−／A+** 可縮小或放大字型，重新載入按鈕可重載目前網頁。
 5. 首頁點擊站台卡片右側星號可加入或移除最愛。
 6. 首頁搜尋列可過濾名稱或網址；右側排序圖示可切換排序方式。
 7. 搜尋列下方的篩選列可切換全部、最愛與各標籤；標籤管理可從設定頁或站台編輯進入。
@@ -137,6 +137,7 @@ macOS / Linux：
 - [系統架構與技術文件](docs/系統架構與技術文件.md)
 - [系統設計文件](docs/系統設計文件.md)
 - [建置與發行指南](docs/建置與發行指南.md)
+- [v1.6.0-prerelease 發行說明](docs/發行說明-v1.6.0-prerelease.md)
 - [v1.5.0-prerelease 發行說明](docs/發行說明-v1.5.0-prerelease.md)
 - [v1.4.0-prerelease 發行說明](docs/發行說明-v1.4.0-prerelease.md)
 - [v1.3.0-prerelease 發行說明](docs/發行說明-v1.3.0-prerelease.md)
@@ -149,16 +150,16 @@ macOS / Linux：
 
 | Build Type | R8 壓縮 | 簽署 | 版本名稱 | 用途 |
 | --- | --- | --- | --- | --- |
-| `debug` | 否 | Debug 金鑰 | `1.5.0` | 本機開發 |
-| `release` | 否 | 未設定正式簽署 | `1.5.0` | 預留正式發行 |
-| `prerelease` | 是（含資源縮減） | Debug 金鑰 | `1.5.0-prerelease` | 測試發行 |
+| `debug` | 否 | Debug 金鑰 | `1.6.0` | 本機開發 |
+| `release` | 否 | 未設定正式簽署 | `1.6.0` | 預留正式發行 |
+| `prerelease` | 是（含資源縮減） | Debug 金鑰 | `1.6.0-prerelease` | 測試發行 |
 
 ## 驗證狀態
 
-- `:app:assembleDebug`：通過（`1.5.0`，versionCode 8）
-- `:app:testDebugUnitTest`：31 項測試通過
+- `:app:assembleDebug`：通過（`1.6.0`，versionCode 9）
+- `:app:testDebugUnitTest`：30 項測試通過
 - `:app:lintDebug`：通過
-- `:app:assemblePrerelease`：通過（`1.5.0-prerelease`，1,485,769 bytes）
+- `:app:assemblePrerelease`：通過（`1.6.0-prerelease`，1,485,317 bytes）
 - 實機／模擬器瀏覽與系統列視覺驗證：目前環境無連接裝置，尚未執行
 
 ## 隱私與安全

@@ -2,6 +2,25 @@
 
 本專案遵循簡化的版本紀錄格式。日期為西元年-月-日。
 
+## [1.6.0] - 2026-12-05（versionCode 9）
+
+### 變更
+
+- 移除站台編輯頁的「使用預設瀏覽器開啟連結」選項
+- 瀏覽頁工具列新增「使用預設瀏覽器開啟連結」切換圖示，啟用時以主題色標示
+- 此切換每次進入瀏覽頁預設關閉，不保存狀態
+- 資料模型移除 `openLinksInExternalBrowser` 欄位；匯入舊備份時會忽略多出的欄位
+
+### 建置
+
+- 版本名稱：`1.6.0-prerelease`
+- Version Code：`9`
+- 產出：`app-prerelease.apk`
+- APK 大小：1,485,317 bytes
+- SHA-256：`1E4FC6DD33E728AF12B96EC0A0C2DFE551D18BED26104BC5CE69CCD02AD53E53`
+- 驗證：`:app:assembleDebug`、`:app:testDebugUnitTest`（30 項）、`:app:lintDebug`、`:app:assemblePrerelease` 均通過
+- 已發佈 GitHub Release `v1.6.0-prerelease`
+
 ## [1.5.0] - 2026-12-03（versionCode 8）
 
 ### 新增
@@ -208,6 +227,7 @@
 - 部分網站可能因登入、憑證、X-Frame-Options 或 WebView 相容性而無法正常顯示
 - 允許 `http://` 站台，使用時請注意連線安全
 
+[1.6.0]: https://github.com/mark216tw/android-my-sites-01/releases/tag/v1.6.0-prerelease
 [1.5.0]: https://github.com/mark216tw/android-my-sites-01/releases/tag/v1.5.0-prerelease
 [1.4.0]: https://github.com/mark216tw/android-my-sites-01/releases/tag/v1.4.0-prerelease
 [1.3.0]: https://github.com/mark216tw/android-my-sites-01/releases/tag/v1.3.0-prerelease
